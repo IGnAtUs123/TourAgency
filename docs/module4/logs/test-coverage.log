@@ -1,0 +1,23 @@
+
+> tour-agency@0.1.0 test:coverage
+> jest --coverage
+
+PASS backend/tests/health.test.js
+PASS backend/tests/booking.test.js
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |   88.88 |       88 |      75 |   88.46 |                   
+ src         |   66.66 |       25 |       0 |   66.66 |                   
+  app.js     |   66.66 |       25 |       0 |   66.66 | 8-10              
+ src/routes  |     100 |      100 |     100 |     100 |                   
+  health.js  |     100 |      100 |     100 |     100 |                   
+ src/utils   |     100 |      100 |     100 |     100 |                   
+  booking.js |     100 |      100 |     100 |     100 |                   
+-------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        0.472 s, estimated 1 s
+Ran all test suites.
