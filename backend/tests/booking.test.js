@@ -79,6 +79,16 @@ describe('calculateBookingPrice', () => {
     test('вызов без аргументов: TypeError', () => {
       expect(() => calculateBookingPrice()).toThrow(TypeError);
     });
+
+    test('цена NaN: TypeError', () => {
+      expect(() => calculateBookingPrice({ pricePerPerson: NaN, persons: 1 })).toThrow(TypeError);
+    });
+
+    test('количество человек NaN: RangeError', () => {
+      expect(() => calculateBookingPrice({ pricePerPerson: 1000, persons: NaN })).toThrow(
+        RangeError,
+      );
+    });
   });
 });
 
