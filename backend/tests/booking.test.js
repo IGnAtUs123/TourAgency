@@ -79,32 +79,66 @@ describe('calculateBookingPrice', () => {
     test('вызов без аргументов: TypeError', () => {
       expect(() => calculateBookingPrice()).toThrow(TypeError);
     });
+
+    test('цена NaN: TypeError', () => {
+      expect(() => calculateBookingPrice({ pricePerPerson: NaN, persons: 1 })).toThrow(TypeError);
+    });
+
+    test('количество человек NaN: RangeError', () => {
+      expect(() => calculateBookingPrice({ pricePerPerson: 1000, persons: NaN })).toThrow(
+        RangeError,
+      );
+    });
   });
 });
 
 describe('isValidEmail', () => {
-  test('корректный адрес', () => {
-    expect(isValidEmail('user@example.com')).toBe(true);
+  describe('позитивные сценарии', () => {
+    test.each([
+      'user@example.com',
+      'first.last+tag@sub.example.co.uk',
+      '  user@example.com  ',
+      '\tuser@example.com\n',
+    ])('принимает корректный адрес: %s', (email) => {
+      expect(isValidEmail(email)).toBe(true);
+    });
   });
 
-  test('пробелы по краям игнорируются', () => {
-    expect(isValidEmail('  user@example.com ')).toBe(true);
+  describe('негативные сценарии', () => {
+    test.each([
+      '',
+      '   ',
+      'userexample.com',
+      '@example.com',
+      'user@',
+      'user@example',
+      'user@@example.com',
+      'user @example.com',
+      'user@example .com',
+      'user@example.com\ninvalid',
+    ])('отклоняет некорректный адрес: %s', (email) => {
+      expect(isValidEmail(email)).toBe(false);
+    });
+
+    test.each([undefined, null, 123, true, {}, [], () => 'user@example.com'])(
+      'отклоняет аргумент не типа string: %p',
+      (email) => {
+        expect(isValidEmail(email)).toBe(false);
+      },
+    );
   });
 
-  test('нет символа @', () => {
-    expect(isValidEmail('userexample.com')).toBe(false);
-  });
+  describe('граничные значения', () => {
+    test('принимает адрес длиной ровно 254 символа после trim', () => {
+      expect(isValidEmail(`a@${'b'.repeat(249)}.co`)).toBe(true);
+    });
 
-  test('нет домена верхнего уровня', () => {
-    expect(isValidEmail('a@b')).toBe(false);
-  });
+    test('отклоняет адрес длиной 255 символов после trim', () => {
+      expect(isValidEmail(`a@${'b'.repeat(250)}.co`)).toBe(false);
+    });
 
-  test('пустая строка и null', () => {
-    expect(isValidEmail('')).toBe(false);
-    expect(isValidEmail(null)).toBe(false);
-  });
-
-  test('длиннее 254 символов', () => {
-    expect(isValidEmail(`a@${'b'.repeat(250)}.com`)).toBe(false);
+    test('пробелы по краям не учитываются при проверке максимальной длины', () => {
+      expect(isValidEmail(` ${`a@${'b'.repeat(249)}.co`} `)).toBe(true);
+    });
   });
 });
