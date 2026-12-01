@@ -1,6 +1,6 @@
 # npm audit report
 
-glob  9.0.0 - 14.0.1
+glob  9.0.0 - 13.0.7
 Severity: moderate
 Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
 Depends on vulnerable versions of minimatch
@@ -12,6 +12,12 @@ node_modules/test-exclude/node_modules/glob
   Depends on vulnerable versions of @jest/transform
   Depends on vulnerable versions of glob
   node_modules/@jest/reporters
+  jest-config  >=30.0.0-alpha.1
+  Depends on vulnerable versions of babel-jest
+  Depends on vulnerable versions of glob
+  Depends on vulnerable versions of jest-circus
+  Depends on vulnerable versions of jest-runner
+  node_modules/jest-config
     @jest/core  >=30.0.0-alpha.1
     Depends on vulnerable versions of @jest/reporters
     Depends on vulnerable versions of @jest/transform
@@ -25,12 +31,6 @@ node_modules/test-exclude/node_modules/glob
       Depends on vulnerable versions of @jest/core
       Depends on vulnerable versions of jest-cli
       node_modules/jest
-  jest-config  >=30.0.0-alpha.1
-  Depends on vulnerable versions of babel-jest
-  Depends on vulnerable versions of glob
-  Depends on vulnerable versions of jest-circus
-  Depends on vulnerable versions of jest-runner
-  node_modules/jest-config
     jest-cli  >=30.0.0-alpha.1
     Depends on vulnerable versions of @jest/core
     Depends on vulnerable versions of jest-config
